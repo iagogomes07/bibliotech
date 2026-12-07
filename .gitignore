@@ -1,21 +1,22 @@
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-
 # Ambiente virtual
-venv/
 .venv/
+venv/
 env/
 
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
 # Django
-*.log
 db.sqlite3
+*.log
 staticfiles/
 
 # Variáveis de ambiente
 .env
 .env.*
+!.env.example
 
 # VS Code
 .vscode/
@@ -24,9 +25,7 @@ staticfiles/
 .DS_Store
 Thumbs.db
 
-# Pytest
+# Testes
 .pytest_cache/
-
-# Coverage
 .coverage
 htmlcov/
