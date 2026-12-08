@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{% block title %}BiblioTech{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <h2>Biblio<span>Tech</span></h2>
+          <p>Gestão de biblioteca</p>
+        </div>
+
+        <nav class="sidebar-menu">
+          <a href="{% url 'dashboard' %}">Início</a>
+          <a href="{% url 'listar_livros' %}">Livros</a>
+          <a href="#">Categorias</a>
+          <a href="#">Leitores</a>
+          <a href="#">Empréstimos</a>
+          <a href="#">Relatórios</a>
+          <a href="#">Usuários</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>{{ request.user.username }}</p>
+          <small>{{ request.user.get_perfil_display }}</small>
+
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Sair</button>
+          </form>
+        </div>
+      </aside>
+
+      <main class="main-content">{% block content %} {% endblock %}</main>
+    </div>
+  </body>
+</html>

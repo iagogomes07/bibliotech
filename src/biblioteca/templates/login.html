@@ -1,0 +1,56 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | BiblioTech</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+
+  <body class="login-page">
+    <div class="login-container">
+      <div class="login-brand">
+        <h1>Biblio<span>Tech</span></h1>
+        <p>A modernidade que abraça a tradição.</p>
+      </div>
+
+      <div class="login-card">
+        <h2>Bem-vindo!</h2>
+        <p>Acesse sua conta para continuar.</p>
+
+        {% if form.errors %}
+        <div class="error-message">Usuário ou senha incorretos.</div>
+        {% endif %}
+
+        <form method="post">
+          {% csrf_token %}
+
+          <label for="username">Usuário</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Digite seu usuário"
+            autocomplete="username"
+            required
+          />
+
+          <label for="password">Senha</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Digite sua senha"
+            autocomplete="current-password"
+            required
+          />
+
+          <button type="submit">Entrar</button>
+        </form>
+      </div>
+
+      <footer>BiblioTech &copy; 2026</footer>
+    </div>
+  </body>
+</html>

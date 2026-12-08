@@ -133,3 +133,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # modelo personalizado do usuario
 AUTH_USER_MODEL = 'biblioteca.Usuario'
+
+# Config de autentificacao
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'dashboard'
+LOGOUT_REDIRECT_URL = 'login'
