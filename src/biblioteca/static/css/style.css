@@ -582,33 +582,6 @@ button {
   border-color: var(--highlight);
 }
 
-/* Botão de edição */
-
-.btn-edit {
-    display: inline-block;
-    padding: 8px 14px;
-    background: #332B12;
-    color: var(--highlight);
-    border: 1px solid var(--highlight);
-    border-radius: 6px;
-    text-decoration: none;
-    font-size: 13px;
-    transition: 0.2s;
-}
-
-.btn-edit:hover {
-    background: var(--highlight);
-    color: #000000;
-}
-
-/* Ações das tabelas */
-
-.table-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
 /* Ações das tabelas */
 
 .table-actions {

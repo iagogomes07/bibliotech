@@ -1,3 +1,5 @@
+from copy import copy
+
 from rest_framework import serializers
 from django.utils import timezone
 from django.core.exceptions import ValidationError
@@ -99,7 +101,7 @@ class LeitorSerializer(serializers.ModelSerializer):
 
         form = LeitorForm(
             data=dados,
-            instance=self.instance
+            instance=copy(self.instance) if self.instance is not None else None
         )
 
         if not form.is_valid():
@@ -108,7 +110,7 @@ class LeitorSerializer(serializers.ModelSerializer):
                 for campo, erros in form.errors.items()
             })
 
-        return attrs
+        return {campo: form.cleaned_data[campo] for campo in attrs}
 
 
 class EmprestimoSerializer(serializers.ModelSerializer):

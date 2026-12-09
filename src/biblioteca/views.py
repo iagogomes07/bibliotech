@@ -4,13 +4,17 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.utils import timezone
 from django.db.models import Q, Sum
-from django.core.exceptions import PermissionDenied
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import transaction
 from django.db.models.deletion import ProtectedError
 from django.http import HttpResponse, JsonResponse
 from django.views.decorators.http import require_GET
 
-from .models import Livro, Leitor, Emprestimo, Categoria
-from .forms import LivroForm, CategoriaForm, LeitorForm
+from .models import Livro, Leitor, Emprestimo, Categoria, Usuario
+from .forms import (
+    LivroForm, CategoriaForm, LeitorForm,
+    EmprestimoForm, UsuarioForm, UsuarioEdicaoForm,
+)
 from .permissions import (pode_gerenciar, gerenciamento_required, administrador_required,)
 from .services import buscar_livro_google
 
@@ -498,10 +502,6 @@ def exportar_relatorio(request):
         ])
 
     return response
-from .models import Usuario
-from .forms import EmprestimoForm, UsuarioForm, UsuarioEdicaoForm
-from django.db import transaction
-from django.core.exceptions import ValidationError
 
 @login_required
 @gerenciamento_required
