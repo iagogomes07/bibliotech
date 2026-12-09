@@ -24,9 +24,9 @@
         </button>
     </form>
 
-    <a href="{% url 'cadastrar_livro' %}" class="btn-primary">
+    {% if pode_gerenciar %}<a href="{% url 'cadastrar_livro' %}" class="btn-primary">
         + Novo livro
-    </a>
+    </a>{% endif %}
 
 </div>
 
@@ -46,7 +46,7 @@
                     <th>Quantidade</th>
                     <th>Disponíveis</th>
                     <th>Status</th>
-                    <th>Ações</th>
+                    {% if pode_gerenciar %}<th>Ações</th>{% endif %}
                 </tr>
             </thead>
 
@@ -74,7 +74,7 @@
                         {% endif %}
                     </td>
 
-                    <td>
+                    {% if pode_gerenciar %}<td>
                         <div class="table-actions">
 
                             <a href="{% url 'editar_livro' livro.id %}" class="btn-edit">
@@ -86,16 +86,16 @@
                             </a>
 
                         </div>
-                    </td>
+                    </td>{% endif %}
 
                 </tr>
 
                 {% empty %}
 
                 <tr>
-                    <td colspan="8">
-                        Nenhum livro encontrado.
-                    </td>
+                    <td colspan="{% if pode_gerenciar %}8{% else %}7{% endif %}">
+                         Nenhum livro encontrado.
+                    </td>   
                 </tr>
 
                 {% endfor %}

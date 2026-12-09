@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+
+{% block title %}Relatórios | BiblioTech{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Relatórios</h1>
+    <p>Acompanhe os indicadores e registros da biblioteca.</p>
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="report-card">
+        <h3>Livros cadastrados</h3>
+        <strong>{{ total_livros }}</strong>
+    </div>
+
+    <div class="report-card">
+        <h3>Total de exemplares</h3>
+        <strong>{{ total_exemplares }}</strong>
+    </div>
+
+    <div class="report-card">
+        <h3>Exemplares disponíveis</h3>
+        <strong>{{ total_disponiveis }}</strong>
+    </div>
+
+    <div class="report-card">
+        <h3>Leitores cadastrados</h3>
+        <strong>{{ total_leitores }}</strong>
+    </div>
+
+    <div class="report-card">
+        <h3>Total de empréstimos</h3>
+        <strong>{{ total_emprestimos }}</strong>
+    </div>
+
+    <div class="report-card">
+        <h3>Empréstimos em aberto</h3>
+        <strong>{{ total_ativos }}</strong>
+    </div>
+
+    <div class="report-card report-danger">
+        <h3>Empréstimos atrasados</h3>
+        <strong>{{ total_atrasados }}</strong>
+    </div>
+
+    <div class="report-card report-success">
+        <h3>Empréstimos devolvidos</h3>
+        <strong>{{ total_devolvidos }}</strong>
+    </div>
+
+</div>
+
+<div class="catalog-toolbar report-toolbar">
+
+    <form method="get" class="search-form">
+
+        <select name="status" class="filter-select">
+
+            <option value="">Todos os empréstimos</option>
+
+            <option value="ATIVO" {% if status == 'ATIVO' %}selected{% endif %}>
+                Ativos
+            </option>
+
+            <option value="ATRASADO" {% if status == 'ATRASADO' %}selected{% endif %}>
+                Atrasados
+            </option>
+
+            <option value="DEVOLVIDO" {% if status == 'DEVOLVIDO' %}selected{% endif %}>
+                Devolvidos
+            </option>
+
+        </select>
+
+        <button type="submit" class="btn-primary">
+            Filtrar
+        </button>
+
+    </form>
+
+    <div class="table-actions">
+
+        <a href="{% url 'exportar_relatorio' %}?status={{ status|urlencode }}" class="btn-return">
+            Exportar CSV
+        </a>
+
+        <button type="button" onclick="window.print()" class="btn-secondary">
+            Imprimir
+        </button>
+
+    </div>
+
+</div>
+
+<div class="dashboard-section">
+
+    <h2>Relatório de empréstimos</h2>
+
+    <div class="table-container">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Livro</th>
+                    <th>Leitor</th>
+                    <th>Empréstimo</th>
+                    <th>Prazo</th>
+                    <th>Devolução</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for emprestimo in emprestimos %}
+
+                <tr>
+
+                    <td>{{ emprestimo.livro.titulo }}</td>
+
+                    <td>{{ emprestimo.leitor.nome }}</td>
+
+                    <td>
+                        {{ emprestimo.data_emprestimo|date:"d/m/Y" }}
+                    </td>
+
+                    <td>
+                        {{ emprestimo.data_prevista_devolucao|date:"d/m/Y" }}
+                    </td>
+
+                    <td>
+                        {{ emprestimo.data_devolucao|date:"d/m/Y"|default:"-" }}
+                    </td>
+
+                    <td>
+
+                        {% if emprestimo.status == 'DEVOLVIDO' %}
+
+                            <span class="status-returned">
+                                Devolvido
+                            </span>
+
+                        {% elif emprestimo.data_prevista_devolucao < hoje %}
+
+                            <span class="status-unavailable">
+                                Atrasado
+                            </span>
+
+                        {% else %}
+
+                            <span class="status-active">
+                                Ativo
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6">
+                        Nenhum empréstimo encontrado.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

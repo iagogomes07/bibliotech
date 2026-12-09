@@ -678,3 +678,159 @@ button {
 .form-actions .btn-danger {
     padding: 12px 20px;
 }
+
+/* Cards de relatórios */
+.report-card {
+    background: #1E1E1E;
+    border: 1px solid #333333;
+    border-radius: 12px;
+    padding: 24px;
+    transition: 0.2s;
+}
+
+.report-card:hover {
+    border-color: #FFC107;
+}
+
+.report-card h3 {
+    color: #A3A3A3;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 14px;
+}
+
+.report-card strong {
+    color: #FFE8A3;
+    font-size: 32px;
+}
+
+.report-danger strong {
+    color: #F87171;
+}
+
+.report-success strong {
+    color: #4ADE80;
+}
+
+.report-toolbar {
+    margin-top: 28px;
+    margin-bottom: 24px;
+}
+
+/* Configuração para impressão */
+
+@media print {
+
+    .sidebar,
+    .report-toolbar,
+    .form-actions {
+        display: none !important;
+    }
+
+    body,
+    .app-layout,
+    .main-content {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        display: block !important;
+    }
+
+    .main-content {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    .report-card,
+    .dashboard-section {
+        background: #FFFFFF !important;
+        border: 1px solid #CCCCCC !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+
+    .table-container {
+        overflow: visible !important;
+    }
+
+    .data-table th,
+    .data-table td,
+    .report-card h3,
+    .report-card strong,
+    .page-header h1,
+    .page-header p,
+    .dashboard-section h2 {
+        color: #000000 !important;
+        background: #FFFFFF !important;
+    }
+
+    .data-table tr {
+        break-inside: avoid;
+    }
+
+    .status-active,
+    .status-returned,
+    .status-unavailable {
+        background: transparent !important;
+        color: #000000 !important;
+    }
+
+}
+
+.filter-select { padding:12px; background:#1e1e1e; color:white; border:1px solid #404040; border-radius:8px; color-scheme:dark; }
+.status-active,.status-returned,.btn-return { display:inline-block; padding:8px 12px; border-radius:6px; font-size:13px; text-decoration:none; }
+.status-active { color:#60a5fa; background:#172d45; }
+.status-returned,.btn-return { color:#4ade80; background:#153522; }
+.btn-return { border:1px solid #22c55e; }
+.crud-form input[type=checkbox] { width:18px; height:18px; accent-color:#ffc107; }
+
+/* Integração Google Books */
+
+.google-books-box {
+    background: #161616;
+    border: 1px solid #404040;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.google-books-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.google-books-search input {
+    flex: 1;
+    min-width: 0;
+}
+
+.google-books-search button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#google-books-mensagem {
+    margin-top: 12px;
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.google-sucesso {
+    color: #4ade80;
+}
+
+.google-erro {
+    color: #f87171;
+}
+
+.google-info {
+    color: #ffe8a3;
+}
+
+@media (max-width: 600px) {
+    .google-books-search {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

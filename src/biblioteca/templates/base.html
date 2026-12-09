@@ -7,7 +7,7 @@
 
     <title>{% block title %}BiblioTech{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2" />
   </head>
 
   <body>
@@ -26,13 +26,15 @@
 
           <a href="{% url 'listar_categorias' %}">Categorias</a>
 
+          {% if pode_gerenciar %}
           <a href="{% url 'listar_leitores' %}">Leitores</a>
 
-          <a href="#">Empréstimos</a>
+          <a href="{% url 'listar_emprestimos' %}">Empréstimos</a>
 
-          <a href="#">Relatórios</a>
+          <a href="{% url 'relatorios' %}">Relatórios</a>
 
-          <a href="#">Usuários</a>
+          {% endif %}
+          {% if pode_administrar %}<a href="{% url 'listar_usuarios' %}">Usuários</a>{% endif %}
 
         </nav>
 

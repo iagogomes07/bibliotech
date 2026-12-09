@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Devolução | BiblioTech{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Registrar devolução</h1></div>
+<div class="dashboard-section"><p>Livro: {{ emprestimo.livro }}</p><p>Leitor: {{ emprestimo.leitor }}</p>
+{% if emprestimo.status != 'DEVOLVIDO' %}<form method="post">{% csrf_token %}<div class="form-actions"><button class="btn-primary">Confirmar devolução</button><a class="btn-secondary" href="{% url 'listar_emprestimos' %}">Cancelar</a></div></form>{% else %}<p>Já devolvido.</p><a href="{% url 'listar_emprestimos' %}">Voltar</a>{% endif %}</div>
+{% endblock %}

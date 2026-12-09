@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Usuários | BiblioTech{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Usuários</h1><p>Gerencie contas e permissões.</p></div>
+<div class="catalog-toolbar"><form method="get" class="search-form"><input type="search" name="busca" value="{{ busca }}" placeholder="Pesquisar usuário"><button class="btn-primary">Pesquisar</button></form><a class="btn-primary" href="{% url 'cadastrar_usuario' %}">+ Novo usuário</a></div>
+<div class="dashboard-section"><div class="table-container"><table class="data-table"><thead><tr><th>Usuário</th><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Status</th><th>Ações</th></tr></thead><tbody>
+{% for usuario in usuarios %}<tr><td>{{ usuario.username }}</td><td>{{ usuario.get_full_name }}</td><td>{{ usuario.email }}</td><td>{{ usuario.get_perfil_display }}</td><td>{% if usuario.is_active %}Ativo{% else %}Inativo{% endif %}</td><td>{% if request.user.is_superuser %}<a class="btn-edit" href="{% url 'editar_usuario' usuario.id %}">Editar</a>{% elif not usuario.is_superuser and not usuario.is_staff %}<a class="btn-edit" href="{% url 'editar_usuario' usuario.id %}">Editar</a>{% else %}Protegido{% endif %}</td></tr>{% empty %}<tr><td colspan="6">Nenhum usuário encontrado.</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}

@@ -15,6 +15,31 @@
 
         {% csrf_token %}
 
+        {% if not form.instance.pk %}
+<div class="google-books-box">
+    <label for="isbn_busca">Consultar Google Books</label>
+
+    <div class="google-books-search">
+        <input
+            type="text"
+            id="isbn_busca"
+            placeholder="Digite o ISBN do livro"
+            maxlength="20"
+        >
+
+        <button
+            type="button"
+            id="btn-buscar-isbn"
+            data-url="{% url 'consultar_google_books' %}"
+        >
+            Buscar livro
+        </button>
+    </div>
+
+    <p id="google-books-mensagem" role="status"></p>
+</div>
+{% endif %}
+
         {{ form.as_p }}
 
         <div class="form-actions">
