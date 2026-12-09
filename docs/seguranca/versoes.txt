@@ -1,0 +1,4 @@
+__main__.py 1.9.4
+  python version = 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]
+pip-audit 2.10.1
+5.2.20
