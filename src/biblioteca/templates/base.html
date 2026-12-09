@@ -19,13 +19,21 @@
         </div>
 
         <nav class="sidebar-menu">
+
           <a href="{% url 'dashboard' %}">Início</a>
+
           <a href="{% url 'listar_livros' %}">Livros</a>
-          <a href="#">Categorias</a>
-          <a href="#">Leitores</a>
+
+          <a href="{% url 'listar_categorias' %}">Categorias</a>
+
+          <a href="{% url 'listar_leitores' %}">Leitores</a>
+
           <a href="#">Empréstimos</a>
+
           <a href="#">Relatórios</a>
+
           <a href="#">Usuários</a>
+
         </nav>
 
         <div class="sidebar-footer">

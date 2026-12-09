@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Excluir livro | BiblioTech{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Excluir livro</h1>
+    <p>Confirme a exclusão do registro.</p>
+</div>
+
+<div class="dashboard-section">
+
+    {% if erro %}
+        <div class="error-message">
+            {{ erro }}
+        </div>
+    {% endif %}
+
+    <h2>Deseja realmente excluir este livro?</h2>
+
+    <div class="delete-details">
+        <p><strong>Título:</strong> {{ livro.titulo }}</p>
+        <p><strong>Autor:</strong> {{ livro.autor }}</p>
+        <p><strong>ISBN:</strong> {{ livro.isbn }}</p>
+    </div>
+
+    <p class="delete-warning">
+        Esta ação não poderá ser desfeita.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-actions">
+
+            <button type="submit" class="btn-danger">
+                Confirmar exclusão
+            </button>
+
+            <a href="{% url 'listar_livros' %}" class="btn-secondary">
+                Cancelar
+            </a>
+
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

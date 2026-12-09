@@ -5,73 +5,106 @@
 {% block content %}
 
 <div class="page-header">
-  <h1>Catálogo de livros</h1>
-  <p>Consulte e gerencie o acervo da biblioteca.</p>
+    <h1>Catálogo de livros</h1>
+    <p>Consulte e gerencie o acervo da biblioteca.</p>
 </div>
 
 <div class="catalog-toolbar">
-  <form method="get" class="search-form">
-    <input
-      type="search"
-      name="busca"
-      value="{{ busca }}"
-      placeholder="Pesquisar título, autor ou ISBN"
-    />
 
-    <button type="submit" class="btn-primary">Pesquisar</button>
-  </form>
-  <a href="{% url 'cadastrar_livro' %}" class="btn-primary">
-    + Novo livro
-</a>
+    <form method="get" class="search-form">
+        <input
+            type="search"
+            name="busca"
+            value="{{ busca }}"
+            placeholder="Pesquisar título, autor ou ISBN"
+        />
+
+        <button type="submit" class="btn-primary">
+            Pesquisar
+        </button>
+    </form>
+
+    <a href="{% url 'cadastrar_livro' %}" class="btn-primary">
+        + Novo livro
+    </a>
+
 </div>
 
 <div class="dashboard-section">
-  <h2>Livros cadastrados</h2>
 
-  <div class="table-container">
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>Título</th>
-          <th>Autor</th>
-          <th>ISBN</th>
-          <th>Categoria</th>
-          <th>Quantidade</th>
-          <th>Disponíveis</th>
-          <th>Status</th>
-        </tr>
-      </thead>
+    <h2>Livros cadastrados</h2>
 
-      <tbody>
-        {% for livro in livros %}
+    <div class="table-container">
+        <table class="data-table">
 
-        <tr>
-          <td>{{ livro.titulo }}</td>
-          <td>{{ livro.autor }}</td>
-          <td>{{ livro.isbn }}</td>
-          <td>{{ livro.categoria.nome }}</td>
-          <td>{{ livro.quantidade }}</td>
-          <td>{{ livro.quantidade_disponivel }}</td>
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>ISBN</th>
+                    <th>Categoria</th>
+                    <th>Quantidade</th>
+                    <th>Disponíveis</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
 
-          <td>
-            {% if livro.disponivel %}
-            <span class="status-available"> Disponível </span>
-            {% else %}
-            <span class="status-unavailable"> Indisponível </span>
-            {% endif %}
-          </td>
-        </tr>
+            <tbody>
 
-        {% empty %}
+                {% for livro in livros %}
 
-        <tr>
-          <td colspan="7">Nenhum livro encontrado.</td>
-        </tr>
+                <tr>
+                    <td>{{ livro.titulo }}</td>
+                    <td>{{ livro.autor }}</td>
+                    <td>{{ livro.isbn }}</td>
+                    <td>{{ livro.categoria.nome }}</td>
+                    <td>{{ livro.quantidade }}</td>
+                    <td>{{ livro.quantidade_disponivel }}</td>
 
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
+                    <td>
+                        {% if livro.disponivel %}
+                            <span class="status-available">
+                                Disponível
+                            </span>
+                        {% else %}
+                            <span class="status-unavailable">
+                                Indisponível
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <div class="table-actions">
+
+                            <a href="{% url 'editar_livro' livro.id %}" class="btn-edit">
+                                Editar
+                            </a>
+
+                            <a href="{% url 'excluir_livro' livro.id %}" class="btn-danger">
+                                Excluir
+                            </a>
+
+                        </div>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8">
+                        Nenhum livro encontrado.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+    </div>
+
 </div>
 
 {% endblock %}

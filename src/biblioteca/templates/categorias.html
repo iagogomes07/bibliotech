@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}Categorias | BiblioTech{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Categorias</h1>
+    <p>Organize e gerencie as categorias do acervo.</p>
+</div>
+
+<div class="catalog-toolbar">
+
+    <form method="get" class="search-form">
+
+        <input
+            type="search"
+            name="busca"
+            value="{{ busca }}"
+            placeholder="Pesquisar categorias"
+        />
+
+        <button type="submit" class="btn-primary">
+            Pesquisar
+        </button>
+
+    </form>
+
+    <a href="{% url 'cadastrar_categoria' %}" class="btn-primary">
+        + Nova categoria
+    </a>
+
+</div>
+
+<div class="dashboard-section">
+
+    <h2>Categorias cadastradas</h2>
+
+    <div class="table-container">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Descrição</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for categoria in categorias %}
+
+                <tr>
+                    <td>{{ categoria.id }}</td>
+                    <td>{{ categoria.nome }}</td>
+                    <td>{{ categoria.descricao|default:"Sem descrição" }}</td>
+
+                    <td>
+                        <div class="table-actions">
+
+                            <a href="{% url 'editar_categoria' categoria.id %}" class="btn-edit">
+                                Editar
+                            </a>
+
+                            <a href="{% url 'excluir_categoria' categoria.id %}" class="btn-danger">
+                                Excluir
+                            </a>
+
+                        </div>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="4">
+                        Nenhuma categoria encontrada.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

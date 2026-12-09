@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Leitores | BiblioTech{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Leitores</h1>
+    <p>Consulte e gerencie os leitores da biblioteca.</p>
+</div>
+
+<div class="catalog-toolbar">
+
+    <form method="get" class="search-form">
+
+        <input
+            type="search"
+            name="busca"
+            value="{{ busca }}"
+            placeholder="Pesquisar nome, CPF ou e-mail"
+        />
+
+        <button type="submit" class="btn-primary">
+            Pesquisar
+        </button>
+
+    </form>
+
+    <a href="{% url 'cadastrar_leitor' %}" class="btn-primary">
+        + Novo leitor
+    </a>
+
+</div>
+
+<div class="dashboard-section">
+
+    <h2>Leitores cadastrados</h2>
+
+    <div class="table-container">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>E-mail</th>
+                    <th>Telefone</th>
+                    <th>Cadastro</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for leitor in leitores %}
+
+                <tr>
+                    <td>{{ leitor.nome }}</td>
+                    <td>{{ leitor.cpf }}</td>
+                    <td>{{ leitor.email }}</td>
+                    <td>{{ leitor.telefone }}</td>
+                    <td>{{ leitor.data_cadastro|date:"d/m/Y" }}</td>
+
+                    <td>
+                        <div class="table-actions">
+
+                            <a href="{% url 'editar_leitor' leitor.id %}" class="btn-edit">
+                                Editar
+                            </a>
+
+                            <a href="{% url 'excluir_leitor' leitor.id %}" class="btn-danger">
+                                Excluir
+                            </a>
+
+                        </div>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6">
+                        Nenhum leitor encontrado.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

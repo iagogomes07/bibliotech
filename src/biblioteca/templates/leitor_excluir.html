@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Excluir leitor | BiblioTech{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Excluir leitor</h1>
+    <p>Confirme a exclusão do registro.</p>
+</div>
+
+<div class="dashboard-section">
+
+    {% if erro %}
+        <div class="error-message">
+            {{ erro }}
+        </div>
+    {% endif %}
+
+    <h2>Deseja realmente excluir este leitor?</h2>
+
+    <div class="delete-details">
+
+        <p>
+            <strong>Nome:</strong>
+            {{ leitor.nome }}
+        </p>
+
+        <p>
+            <strong>CPF:</strong>
+            {{ leitor.cpf }}
+        </p>
+
+        <p>
+            <strong>E-mail:</strong>
+            {{ leitor.email }}
+        </p>
+
+    </div>
+
+    <p class="delete-warning">
+        Esta ação não poderá ser desfeita.
+    </p>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <div class="form-actions">
+
+            <button type="submit" class="btn-danger">
+                Confirmar exclusão
+            </button>
+
+            <a href="{% url 'listar_leitores' %}" class="btn-secondary">
+                Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
