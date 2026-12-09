@@ -15,7 +15,7 @@ def buscar_livro_google(isbn):
 
     parametros = {
         'q': f'isbn:{isbn}',
-        'maxResults': 1,
+        'maxResults': 10,
     }
 
     chave = os.getenv('GOOGLE_BOOKS_API_KEY')
@@ -44,7 +44,36 @@ def buscar_livro_google(isbn):
                 'erro': 'Nenhum livro encontrado com esse ISBN.'
             }
 
-        livro = dados['items'][0]['volumeInfo']
+        livro = None
+
+        for item in dados['items']:
+
+            informacoes = item.get('volumeInfo', {})
+
+            identificadores = informacoes.get(
+                'industryIdentifiers', []
+            )
+
+            for identificador in identificadores:
+
+                isbn_retornado = identificador.get(
+                    'identifier', ''
+                ).replace('-', '').replace(' ', '')
+
+                if (
+                    identificador.get('type') in ('ISBN_10', 'ISBN_13')
+                    and isbn_retornado.upper() == isbn.upper()
+                ):
+                    livro = informacoes
+                    break
+
+            if livro is not None:
+                break
+
+        if livro is None:
+            return {
+                'erro': 'Nenhum livro encontrado com esse ISBN.'
+            }
 
         data = livro.get('publishedDate', '')
         ano = data[:4] if data[:4].isdigit() else ''
